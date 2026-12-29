@@ -1,0 +1,423 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Exponential tails for clusters and fixation in square-lattice majority dynamics},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\pinf}{p_{\rm c}^{\infty}}
+\newcommand{\pc}{p_{\rm c}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\DeclareMathOperator{\Cov}{Cov}
+\setlength{\emergencystretch}{2em}
+\title[Cluster tails in majority dynamics]{Exponential tails for clusters and fixation in square-lattice majority dynamics}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{29 December 2026}
+\keywords{Majority dynamics, dependent percolation, cluster volume, sharp threshold, spatial mixing}
+\begin{document}
+\begin{abstract}
+Start continuous-time majority dynamics with ties retained on the square lattice from independent Bernoulli spins. We prove an exponential tail for the number of sites connected to the origin by ones at some instant up to time $t$ when the initial density is below the threshold at $t$. The constants are uniform at a fixed gap, including $t=\infty$. The proof uses the threshold equality and initial enhancement of an earlier preprint. We compare a torus with the plane and then explore a random set of inputs that determines the entire cluster history. Its size has an exponential tail, giving analyticity of the susceptibility below the threshold, jointly in time and density at finite times. We also obtain exponential spatial decoupling and an exponential tail for the last flip at every biased density, as conjectured by Amir and Baldasso. The argument leaves open the fixation rate at density one half if that density is critical.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The result}
+
+Start with independent Bernoulli$(p)$ spins on $\Z^2$ and independent rate-one Poisson clocks at the sites, independent also of the spins. At a ring the site flips if at least three of its four nearest neighbors disagree with it. \hypertarget{n:eta}{}Write $\eta_t$ for the spin configuration, including the almost sure limit $\eta_\infty$. Attractiveness means that ordered initial conditions stay ordered under common clocks. A monochromatic nearest-neighbor circuit is permanent because each of its sites has two supporting neighbors.
+
+\hypertarget{n:C}{}Let $C_t(x)$ be the nearest-neighbor component of ones containing $x$, empty if its spin is zero. \hypertarget{n:H}{}Put
+\[
+ H_t(x)=\bigcup_{0\le s\le t}C_s(x).
+\]
+Membership requires a connection at a single instant. A finite witnessing path persists on a right neighborhood of that instant, or is eventually permanent if witnessed at infinity. Thus the union is measurable, using rational times and the endpoint. \hypertarget{n:pc}{}Define
+\[
+ \pc(t)=\inf\{p:\PP_p(|C_t(0)|=\infty)>0\},
+ \qquad \pinf=\pc(\infty).
+\]
+\hypertarget{n:B}{}All boxes $B_r(x)$ are closed balls for the sup norm on the lattice, with center zero when omitted. Paths have nearest-neighbor steps unless specified otherwise. Star paths allow all eight steps of sup norm one. Constants denoted by $C,c$ are positive and may change between occurrences.
+
+\begin{theorem}\label{thm:tails}
+For every $\epsilon>0$ there are constants $C,c$ depending only on $\epsilon$ such that for every $t\in[0,\infty]$, $0\le p\le \pc(t)-\epsilon$ and $m\ge1$,
+\[
+                 \PP_p(|H_t(0)|\ge m)\le C e^{-cm}.
+\]
+The entire history $(C_s(0))_{0\le s\le t}$ can be determined by adaptively reading a random set of site inputs, each consisting of the initial spin and the complete clock at that site. The number of distinct sites read satisfies the same exponential bound, with possibly different constants. For finite $t$, the expectation of any fixed bounded measurable function of the rescaled history $(C_{ut}(0))_{0\le u\le1}$ and the susceptibility $\mathbb E_p|C_t(0)|$ are jointly real analytic in $(p,t)$ wherever $p<\pc(t)$. At $t=\infty$, expectations for the full history and the limiting susceptibility are real analytic in $p$ for $0\le p<\pinf$. At a boundary of the parameter domain, analyticity means a local analytic extension.
+
+For each fixed $p<\pinf$ the tail estimates are uniform in $t$. In particular,
+\[
+    \PP_p\bigl(x\in C_t(0)\bigr)\le C e^{-c\|x\|_\infty}.
+\]
+\end{theorem}
+
+Amir and Baldasso~\cite{AB} established the basic percolation theory of this dynamics. At a fixed finite time, Alves and Baldasso~\cite[Theorem~1.3]{AlB} bounded the one-arm probability in the subcritical phase by a stretched-exponential estimate. The limiting question was posed in \cite[Section~6, question~3]{S}. We use that paper's threshold equality
+\[
+ \tfrac12\le \pinf=\lim_{t\to\infty}\pc(t),\qquad
+ \pc(t)\ \text{non-increasing},
+\]
+as well as its label representation, torus estimates and polynomial approximation. The proof here does not determine whether $\pinf=1/2$.
+
+A radius bound alone would lose a square root in the exponent for volume. Instead we work at a fixed scale. First we show that a crossing at the observation time is unlikely even with the exterior fixed to one. We transfer this statement to a local event about the initial configuration by making two sites permanent. Exploring the blocks where that event occurs gives a certificate for the entire history. The size of the certificate, including its boundary, is the quantity that gives analyticity.
+
+\begin{theorem}\label{thm:spatial}
+Fix $p$ with $\min(p,1-p)<\pinf$. Let $E$ depend on the trajectories of the sites in $B_{3n}$ and $F$ on those outside $B_{4n}$, at arbitrary times including infinity. Then
+\[
+       |\PP_p(E\cap F)-\PP_p(E)\PP_p(F)|\le C e^{-cn}.
+\]
+Write $\eta'$ for the process in which the initial spin and clock at the origin are replaced by an independent copy, leaving all other inputs unchanged. \hypertarget{n:R}{}Put $R=\{x:\eta_s(x)\ne\eta'_s(x)\text{ for some }s\ge0\}$. For $m,s\ge1$,
+\[
+       \PP_p(|R|\ge m)\le C e^{-cm},\qquad
+       \PP_p(0\text{ flips after time }s)\le C e^{-cs}.
+\]
+These estimates hold for every $p\ne1/2$. The constants in the upper bounds can be chosen uniformly when the smaller density stays a fixed positive distance below $\pinf$.
+\par
+For every $0<p<1$, including $p=1/2$, let $\alpha_p=p(1-p)\max(p,1-p)$. There is a constant $c_p>0$ such that
+\[
+   \PP_p(0\text{ flips after time }s)
+       \ge\PP_p(\eta_s(0)\ne\eta_\infty(0))
+       \ge c_p e^{-(1-\alpha_p)s}.
+\]
+\end{theorem}
+
+The time bound gives \cite[equation~(1.9)]{AB} for every biased density. Indeed the spin differs from its limiting value at some time at or after $s$ precisely when there is a later flip. The conjecture in \cite{AB} also includes $p=1/2$. Our proof covers this value only if $\pinf>1/2$.
+
+\section{A local crossing estimate}
+
+\hypertarget{n:L}{}Let $L_r(p,t)$ be the probability that there is a one path from $B_r$ to $\partial B_{4r}$ at time $t$ in the process on $B_{6r}$ with all exterior spins permanently one. Call this the upper process. We use integer scales $r\ge2$. The exterior sites have at least two neighbors outside, so the upper process is also the full dynamics from an initial state with constant exterior. Each effective flip reduces the finite number of disagreeing bonds by at least two. Thus the upper process absorbs in finite time almost surely.
+
+\begin{proposition}\label{prop:one}
+Given $\epsilon,\delta>0$, there is a finite set of scales such that for any $t\in[0,\infty]$ and $p\le\pc(t)-\epsilon$ at least one of the scales satisfies $L_r(p,t)<\delta$.
+\end{proposition}
+
+We prove this in stages. We shall need the upper process itself in Section~\ref{sec:history}. A small crossing probability for the unrestricted process alone would leave open the effect of unexplored inputs.
+
+For $r$ large and $T<\infty$ fixed, the upper process and the true process agree in $B_{4r}$ up to $T$ except on an event of probability tending to zero. Indeed a discrepancy requires a backward chain of at least $r$ nearest-neighbor rings in $[0,T]$. Its probability is at most
+\[
+                (8r+1)^2\,4^r T^r/r!
+\]
+by counting ordered rings along each walk, using Poisson factorial moments also for repeated sites. The analogous assertion holds for exterior zeros.
+
+\begin{lemma}\label{lem:finite}
+On each bounded interval of finite times Proposition~\ref{prop:one} holds uniformly with any fixed positive gap below $\pc(t)$.
+\end{lemma}
+
+\begin{proof}
+Fix $t<\infty$ and $p<\pc(t)$. By \cite[Theorem~1.3]{AlB}, the probability of a one path from $B_r$ to $\partial B_{2r}$ at $t$ tends to zero, by a union bound over the starting sites. The estimate in that theorem decays faster than every inverse power. The corresponding event in the upper process is a local event containing the original event, and its probability also tends to zero by the preceding ring estimate. Choose $r$ so the latter probability, which bounds $L_r(p,t)$, is less than $\delta/2$. With $r$ fixed this probability is continuous in $(p,t)$, by conditioning on the finitely many initial spins and using the finite-state transition semigroup. Thus $L_r<\delta$ on a neighborhood of $(p,t)$. On a bounded closed interval of times the set of parameters with gap at least $\epsilon$ is compact by continuity of $\pc(t)$ at finite times~\cite{AB}. Take a finite subcover.
+\end{proof}
+
+\section{A local comparison at positive bias}
+
+We record the precise inputs from \cite{S}. \hypertarget{n:G}{}The initial enhancement graph $\G_\tau$ contains the ordinary edges. For every initially alternating unit square with an effective flip by time $\tau$, insert the diagonal joining the two corners adjacent to its first flipping corner. The graph is held fixed while tracing labels. Each initial monochromatic component on this graph has its own label. At a flip the site copies the label of a neighbor of its new color. Equal-color neighbors have equal labels at each time up to $\tau$, and the indicator of each label evolves autonomously by the same majority rule. These are the label invariant in the proof of \cite[Theorem~2.2]{S} and \cite[Proposition~2.3]{S}. The local argument applies on the tori below. For clarity, when a site flips, its three or four supporting neighbors form one component just before the flip. Consecutive supporting neighbors are joined through the opposite corner or by the diagonal selected by this very flip. Any supporting diagonal neighbor is adjacent to one of the supporting nearest neighbors. This propagates the invariant by induction on the finite torus. It also proves autonomy, since a site already carrying a given label sees that label on all its same-color nearest neighbors, and a site acquiring the label sees it on at least three neighbors.
+
+For fixed $p>1/2$ and any horizon, \cite[Lemma~3.5]{S} bounds by $C r^{-c}$ the probability that the process with exterior ones on $B_{6r}$ differs from the plane anywhere in $B_{2r}$ at any time. A second input is \cite[Lemma~3.2]{S}. \hypertarget{n:T}{}On the torus $\T_N=(\Z/N\Z)^2$ of side $N=120h$, the probability that any initial zero component on $\G_\infty$ has torus sup diameter at least $4h$ is at most $C h^{-c}$. Both statements concern fixed $p$ and the minority color zero.
+
+\begin{lemma}\label{lem:couple}
+For fixed $p>1/2$ couple the plane and $\T_{120h}$ by identical inputs on $B_{24h}$. With probability at least $1-C h^{-c}$ the trajectories agree on $B_{8h}$ at all times.
+\end{lemma}
+
+\begin{proof}
+Compare both systems with the common upper process on $B_{24h}$. The plane estimate is the preceding one with $r=4h$. For the torus restrict to the event that all initial enhanced zero components have diameter less than $4h$. Each such label stays inside a rectangle of diameter less than $4h$. Indeed, lift its initial sites relative to one of them to displacements in $B_{4h}$. Pairwise coordinate differences have absolute value at most $8h<N/2$, so the lifted diameter is also less than $4h$. The indicator of the enclosing coordinate rectangle is a static upper bound for the autonomous label process. The rectangle is far narrower than a period, so every exterior site has at most one neighbor in it.
+
+If there is a discrepancy in $B_{8h}$ the torus site is zero and the upper site one. Fix its zero label and trace back to the earliest discrepancy of that label anywhere in $B_{24h}$. There are finitely many rings there before any chosen finite time. The first such discrepancy is created at a ring where either both sites were zero and only the upper site flipped, or both were one and only the torus site flipped. In each case a neighboring torus zero of the same label was already discrepant. Indeed the two processes straddle the update threshold, and the zero neighbors carry the old or the newly acquired label respectively. A pre-existing discrepancy cannot change its torus zero label while remaining discrepant. Thus the neighbor must be outside $B_{24h}$. This contradicts the rectangle bound for a label visiting $B_{8h}$. Agreement at all finite times gives agreement at infinity by fixation.
+\end{proof}
+
+
+\section{Sharpness in the possible interval above one half}
+
+We prove a small crossing estimate in the regime $1/2<p<\pinf$. Only within this section do we require this interval to be nonempty.
+
+For even $h\ge2$ on $\T_N$, $N=120h$, declare a bond open when its two endpoints are ones at time $t$. Use the periodic lift to the plane. This bond law is invariant under all square-lattice symmetries and positively associated. Indeed, it is an increasing image of the spin configuration on the torus, which is positively associated as in \cite[Lemma~3.2]{S}. At infinity one can pass to the limit from finite times by finite absorption. No independence of the lifted bonds is needed.
+
+\hypertarget{n:W}{}Let $W$ denote the existence of a closed primal open walk with lift displacement $(N,0)$. Let $e$ be the probability of a short horizontal crossing of $[0,h]\times[0,6h]$. The probability of this event is at least
+\begin{equation}\label{eq:rsw}
+                              \psi_6(e)^{60},
+\end{equation}
+where $\psi_6$ is the increasing homeomorphism in the crossing theorem of K\"ohler-Schindler and Tassion~\cite[Theorem~1]{KST}. Indeed, with scale $h/2$ their comparison gives a lower bound $\psi_6(e)$ for crossing $[0,6h]\times[0,h]$ the long way, hence also for a horizontal crossing of $[0,5h]\times[0,h]$. Translate this last strip by $(4ih,0)$ for $0\le i<30$. The overlaps are squares of side $h$, including the last overlap with the first strip translated by one period. Require all thirty horizontal crossings and a vertical crossing of each overlap square. Each event has probability at least $\psi_6(e)$ by restriction and rotation. By positive association their joint probability is at least \eqref{eq:rsw}. In the lift the vertical crossings join consecutive paths. Taking the final copy of the first path to be its translate by one period produces a walk from a vertex to that vertex plus $(N,0)$. The same construction works vertically.
+
+\begin{lemma}\label{lem:criterion}
+Fix $q>1/2$. If along a sequence of even $h\to\infty$ and times $t_h\in[0,\infty]$ the torus probabilities $\PP_q(W)$ tend to one, then the plane at density $q$ percolates at time $t_h$ for all sufficiently large indices.
+\end{lemma}
+
+\begin{proof}
+In the periodic lift, an open walk of displacement $(N,0)$ contains a path from some vertex $v$ to $v+(N,0)$. Choose a mesh-$h$ center $z$ within $h$ of $v$. The path exits $B_{2h}(z)$, so it has a short crossing of one of the four rotations of $z+[h,2h]\times[-2h,2h]$. There are just $120^2$ possible centers modulo the period. Each of these crossings has probability at most $e$, by enlarging the longer side to $6h$. Their failures are decreasing events. By positive association,
+\[
+                  1-\PP_q(W)\ge (1-e)^{4\cdot120^2}.
+\]
+Hence $e\to1$. The same crossing comparison used for \eqref{eq:rsw} gives a horizontal one crossing of $[0,5h]\times[0,h]$ with probability tending to one. This rectangle fits in $B_{8h}$, so Lemma~\ref{lem:couple} transfers the conclusion to the plane at $t_h$.
+
+Here the time varies with the scale. We detail why a single high crossing probability at a sufficiently large scale suffices uniformly in time. \hypertarget{n:u}{}Write $u_r(t)$ for the probability at density $q$ of a star path of zeros from $B_r$ to $\partial B_{2r}$ at time $t$. A path of this kind traverses the short direction of a rotation of $[r,2r]\times[-2r,2r]$. It precludes a perpendicular nearest-neighbor crossing by ones. Restricting the long crossings just obtained to length $4h$ gives $u_h(t_h)\to0$.
+
+The proof of \cite[Theorem~4.1]{S} gives, with $K=100$ and constants independent of $t$,
+\begin{equation}\label{eq:rec}
+                  u_{Kr}(t)\le A u_r(t)^2+B r^{-\gamma}.
+\end{equation}
+Indeed such a long path yields two radius-$r$ arms at mesh-$r$ centers within $r$ of the points at radii $100r$ and $150r$. The centers are at least $48r$ apart and there are a bounded number of pairs. Use exterior-one processes in disjoint boxes of radius $6r$. The star-zero event is decreasing, so its probability there is at most $u_r(t)$. The two approximation errors are bounded by \cite[Lemma~3.5]{S}. This proves \eqref{eq:rec} also at $t=\infty$.
+
+Put $w=K^{-\gamma/2}$ and choose $\alpha>0$ so that $A\alpha\le w/2$ and $(4K+1)^2\alpha/(1-w)<1$. When $u_h(t)\le\alpha$ and $B h^{-\gamma}\le\alpha w/2$, induction gives $u_{r_j}(t)\le\alpha w^j$ for $r_j=K^j h$. Require for each $j\ge0$ a horizontal one crossing of $[0,4r_{j+1}]\times[0,4r_j]$ and a vertical one crossing of $[0,4r_{j+1}]^2$. Failure of either yields a star-zero path of diameter at least $4r_j$ in this square by site matching duality, hence a radius-$r_j$ arm at one of at most $(4K+1)^2$ mesh centers. The union bound over $j$ is less than one. Consecutive crossings intersect by planarity and form an unbounded connected set. Apply this criterion with $t=t_h$.
+\end{proof}
+
+\begin{proposition}\label{prop:biased}
+For each $1/2<p<\pinf$, $\sup_{t\in[0,\infty]}L_h(p,t)$ tends to zero as even $h\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Take $p<q<\pinf$. By Lemma~\ref{lem:criterion}, for some $\xi>0$ the torus probability of $W$ at $q$ is at most $1-\xi$ for all sufficiently large even $h$ and all $t$. Otherwise a sequence as in the lemma would exist, contradicting $q<\pc(t)$ at every horizon.
+
+For fixed $h,t$ write $f(a)=\PP_a(W)$ on the torus. The winding event is increasing, translation invariant and nontrivial. The torus influence inequality \cite[Lemma~3.1]{S} gives, uniformly in $t$,
+\[
+ \frac{d}{da}\log\frac{f(a)}{1-f(a)}
+       \ge c_0 \min(a,1-a)^3\log N.
+\]
+In particular $f(p)/(1-f(p))\le \xi^{-1} N^{-c_0(q-p)(1-q)^3}$. By \eqref{eq:rsw}, the primal short crossing probability tends to zero uniformly in time. A one path from $B_h$ to $\partial B_{2h}$ contains a short crossing of one of four $h$ by $4h$ rectangles. Each of these probabilities is bounded by the corresponding short crossing probability with longer side $6h$. Lemma~\ref{lem:couple} thus gives
+\[
+     \sup_{0\le t\le\infty}
+     \PP_p(B_h\leftrightarrow\partial B_{2h}\text{ in ones at }t)
+        \longrightarrow 0
+\]
+as even $h\to\infty$.
+
+By \cite[Lemma~3.5]{S} the corresponding arm probability in the upper process on $B_{6h}$ also tends to zero uniformly in time. This bounds $L_h(p,t)$, since a path reaching $\partial B_{4h}$ first reaches $\partial B_{2h}$.
+\end{proof}
+
+\section{Stable circuits and the uniform bound}
+
+\begin{lemma}\label{lem:circuit}
+Suppose $1-p>\pinf$. There is a finite time $T$ such that $\sup_{T\le t\le\infty} L_r(p,t)\to0$ as $r\to\infty$.
+\end{lemma}
+
+\begin{proof}
+By the threshold equality choose a fixed finite $T$ with $1-p>\pc(T)$. At time $T$ zeros percolate by spin symmetry. By \cite[Theorem~4.1]{AB} the probabilities of nearest-neighbor zero crossings of fixed-aspect rectangles tend to one. Use the four rotations of $[-3r,3r]\times[2r,3r]$ and take the long crossings. Consecutive crossings intersect in the corner squares. Their union contains a zero circuit surrounding $B_r$ inside $B_{3r}$, with probability tending to one. To see the separation, concatenate the crossings between consecutive corner intersections to obtain a closed walk of winding number one in absolute value about the center. Decomposing the walk into simple circuits gives a separating circuit.
+
+Take the same circuit event at $T$ in the exterior-one process on $B_{6r}$. By the finite-time ring estimate its probability still tends to one. Such a zero circuit is permanent in the upper process. It precludes a one path from $B_r$ to $\partial B_{4r}$ at any later time, including infinity. The time $T$ was fixed before choosing $r$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:one}]
+First fix $p<\pinf$ and $\delta>0$. If $\pinf>1/2$, choose $\max(p,1/2)<p'<\pinf$. Proposition~\ref{prop:biased} at $p'$ supplies one scale for all times, by attractiveness. If $\pinf=1/2$, use Lemma~\ref{lem:circuit} and cover the remaining bounded time interval by Lemma~\ref{lem:finite} with gap $\pinf-p$. Thus for this fixed $p$ finitely many scales suffice for all times.
+
+For the uniform statement it suffices to take $0<\epsilon<\pinf$. For all sufficiently late times $\pc(t)\le\pinf+\epsilon/2$, so all admissible densities are at most $\pinf-\epsilon/2$. Use the result just proved at this fixed density. Lemma~\ref{lem:finite} covers the early times. Any larger gap only reduces the parameter set.
+\end{proof}
+
+\section{Determining the entire cluster history}\label{sec:history}
+
+Fix $0<\epsilon<1$, a horizon $t$, and $p\le\pc(t)-\epsilon$. Work with the enhancement graph $\G_t$ of Section~3. An event will be used in two ways. It can be tested in a finite box, and failure of the test rules out a long initial connection for any choice of the remaining inputs.
+
+\hypertarget{n:Q}{}Partition the lattice into $Q_z=rz+\{0,\ldots,r-1\}^2$, $z\in\Z^2$. In the upper process on $B_{6r}(rz)$ form the graph $\G_t$ and test for a path of \emph{initial} ones from $B_r(rz)$ to $\partial B_{4r}(rz)$ inside $B_{4r}(rz)$ on that graph. Let $D_z$ denote success. The test uses only the inputs in $B_{6r}(rz)$, even at infinity by finite absorption.
+
+\begin{lemma}\label{lem:pin}
+If the corresponding initial enhanced path occurs in any completion of the inputs of $B_{6r}(rz)$, then $D_z$ occurs. Moreover
+\[
+                 \PP_p(D_z)\le (2/\epsilon)^8 L_r(p+\epsilon/2,t).
+\]
+\end{lemma}
+
+\begin{proof}
+For the first assertion, all ordinary edges and initial spins along the path are unchanged. Consider an added diagonal with initially one endpoints. The two endpoints remain one in the given completion until the first effective flip in their square, at which a zero corner becomes one. By attractiveness the two endpoints stay one through that flip also in the upper process. At least one zero corner there has flipped by then. Hence the upper process adds the same diagonal. All four corners lie in the box.
+
+For the second assertion, on $D_z$ select a path and its endpoints by a fixed rule. Independently mark the sites inside $B_{6r}(rz)$ with probability $\epsilon/(2(1-p))$ and set the marked sites initially to one, using the same clocks. This gives the upper process at density $p+\epsilon/2$. Initial enhanced one connectivity persists by \cite[Lemma~2.1(2)]{S}. In detail, a diagonal either has a two-edge replacement using a newly occupied corner or persists by the preceding comparison.
+
+At each selected endpoint $x$, require all sites of $x+\{0,1\}^2$ to be marked. Conditional on all original inputs this event for both squares has probability at least $(\epsilon/2)^8$. The endpoints are then permanent. Follow a finite initial path joining them in the new enhancement graph. Whenever a flip removes a vertex on the path, reroute between its neighbors by \cite[Lemma~2.1(3)]{S}. There are only finitely many effective flips, including for horizon infinity. At the horizon replace each diagonal by two ordinary edges of ones using \cite[Lemma~2.1(1)]{S}. Stop the resulting path on first hitting $\partial B_{4r}(rz)$. These local rules apply with constant exterior, since the exterior is stable under the same update rule. The pinned endpoints are now connected at time $t$, so the ordinary upper crossing occurs. This gives the claimed inequality.
+\end{proof}
+
+Choose $\delta$ in Proposition~\ref{prop:one} so small that
+\[
+              64\big((2/\epsilon)^8\delta\big)^{1/169}\le1/2 .
+\]
+Apply the proposition at gap $\epsilon/2$ and density $p+\epsilon/2$. Fix one of its scales $r$ before observing any inputs. Thus $\rho=\PP_p(D_z)$ satisfies $64\rho^{1/169}\le1/2$. The scale is bounded in terms of $\epsilon$ alone.
+
+\hypertarget{n:K}{}Test block zero, and on each successful test explore its eight neighboring blocks, never testing a block twice. Use a fixed queue order. Write $K$ for the resulting star-connected component of successful blocks containing zero, empty if the first test fails. For every $k\ge1$,
+\begin{equation}\label{eq:animal}
+                  \PP_p(|K|\ge k)\le64^k\rho^{k/169}\le2^{-k}.
+\end{equation}
+Indeed such a component contains a connected subset of size $k$ containing zero. There are at most $8^{2(k-1)}$ candidate sets by traversing a spanning tree in both directions. In any fixed candidate at least $k/13^2$ centers have indices in one residue class modulo $13$ in each coordinate. Their input boxes of radius $6r$ are disjoint, hence their tests independent. Taking a union bound over the deterministic candidates proves \eqref{eq:animal}.
+
+\hypertarget{n:N}{}Whenever a block $z$ is tested, read all site inputs of $B_{10r}(rz)$, keeping previously read inputs. Write $\mathcal I$ for their union and $N_*$ for its cardinality. There are at most $1+8|K|$ tested blocks. Consequently
+\begin{equation}\label{eq:reads}
+           N_*\le(20r+1)^2(1+8|K|),\qquad
+           \PP_p(N_*\ge m)\le C e^{-cm}.
+\end{equation}
+Here the larger query boxes are used for determining the output, while the tests themselves only use boxes of radius $6r$.
+
+\hypertarget{n:S}{}Write $S_x=x+\{0,1\}^2$. The following deterministic observation is the argument of \cite[Lemma~2.4]{S} with a particular square kept fixed.
+
+\begin{lemma}\label{lem:four}
+If an initial label on $\G_t$ ever visits $x$ by time $t$, its initial set meets $S_x$. At most four labels visit $x$ through the horizon. Every site ever carrying the label lies within sup distance one of its initial set.
+\end{lemma}
+
+\begin{proof}
+The indicator of the label evolves autonomously. If the label is initially absent from $S_x$, the indicator has a permanent zero circuit there. The same argument at each visited site gives the distance bound.
+\end{proof}
+
+Call the sites ever carrying a label up to the horizon its footprint. Throughout this section comparisons of completions concern well-defined graphical evolutions with distinct rings, finite causal cones on bounded time intervals and fixation when the horizon is infinite. These properties hold almost surely under the input law. The local label rules of Section~3 apply on the common finite-time graphical construction. In particular they do not require the initial label to be finite.
+
+\begin{lemma}\label{lem:contain}
+In every such completion of the queried inputs, the entire footprint of each one-label visiting zero is contained in $\mathcal I$.
+\end{lemma}
+
+\begin{proof}
+Its initial set $A$ meets $S_0\subset Q_0$. If $A$ has sup diameter at most $8r$, Lemma~\ref{lem:four} puts the footprint inside $B_{8r+2}\subset B_{10r}$. Otherwise, for every $Q_z$ meeting $A$, the set $A$ exits $B_{4r}(rz)$, a box of diameter $8r$. Starting at a site in $Q_z$, a path on the enhanced graph must then meet $\partial B_{4r}(rz)$, since each step has sup length one. Thus every tested block meeting $A$ succeeds by Lemma~\ref{lem:pin}. The blocks meeting $A$ are star connected and contain zero. Following a finite path of these blocks from zero shows inductively that every one is tested and belongs to $K$. Lemma~\ref{lem:four} puts the footprint inside the enlarged query boxes. This argument also rules out an infinite such $A$ whenever the exploration terminates.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Couple the process with a second one in which inputs can differ on a set $D$. The second process may also have frozen sites in $D$. Suppose a discrepancy by the horizon has a one in the first process and a zero in the second. If the corresponding one-label in the first process is finite, its footprint meets $D$.
+\end{lemma}
+
+\begin{proof}
+For the label under consideration, take the first discrepancy of this sign carrying that label anywhere in its finite bounding rectangle. Such a first time exists since the rectangle has finitely many rings on bounded intervals. A discrepancy at infinity already occurs at a finite time. An initial discrepancy must lie in $D$. If the first discrepancy occurs later at a site outside $D$, both processes use the same ring there. The update is a majority of five inputs, the old spin and its four neighbors. For the first output to be one and the second zero, at least one input must already be one in the first and zero in the second. That input carries the same label. Indeed if the first spin stays one, this follows from equality of labels on neighboring ones. If it changes to one, all its supporting neighbors have the acquired label. Either case contradicts the choice of the first discrepancy.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tails}]
+All sites in the cluster of zero at any time up to $t$ carry the label at zero at that time. At infinity this follows by fixation along each finite path. Thus $H_t(0)\subset\mathcal I$ by Lemma~\ref{lem:contain}, and \eqref{eq:reads} proves the tail bounds.
+
+If the histories differ for two completions of $\mathcal I$, at some time one of them has a finite one path from zero to a site absent from the other's cluster. Somewhere along that path there is a one in the first completion and a zero in the other. The first label visits zero, so its entire footprint is in $\mathcal I$. This contradicts Lemma~\ref{lem:local} with $D=\Z^2\setminus\mathcal I$. To evaluate the history one may put zeros on every unread site. A rectangle containing $\mathcal I$ then has permanent zero exterior. Clocks at unread sites inside the rectangle may be chosen by a fixed rule, for instance with distinct periodic times avoiding the queried rings, since this completion also absorbs.
+
+We finish with analyticity. Fix the scale and use the same exploration in a neighborhood of the real parameters $(p,t)$. For finite $t$ put all clocks on $[0,1]$ with intensity $t$ and use the history $(C_{ut}(0))_{0\le u\le1}$. Now the tests and the output use only this normalized time interval. A zero completion can be evaluated using no rings at the unread sites on this interval. At $t=\infty$ we vary only the density and keep the original clocks. In both cases the probability of a test depends continuously on the parameters. For finite horizons this follows from the Poisson law of the finitely many clocks, and for fixed horizon the dependence on density is polynomial. Since the base in \eqref{eq:animal} is at most $1/2$, it stays strictly below one in a neighborhood. Hence \eqref{eq:reads} holds there with common constants.
+
+Here is a change of measure that also handles $p=0$ and $t=0$. For a complex density $z$ give spins one and zero masses $z$ and $1-z$, respectively, and put $b(z)=|z|+|1-z|$. For a complex time $w$ use the weights $e^{-w}w^j/j!$ for $j\ge0$ clock rings, with the usual ordered uniform ring times conditional on $j$. The absolute measure of one site input is exactly the input law at density $|z|/b(z)$ and time $|w|$, multiplied by
+\[
+                          M(z,w)=b(z)e^{|w|-\operatorname{Re}w}.
+\]
+At infinity use just $M(z)=b(z)$. The real parameters of these absolute measures tend to the original parameters, and the multiplier tends to one.
+
+Let $F$ be a fixed measurable function of the indicated history, with $|F|\le C_F\exp(\lambda |H_t(0)|)$ for a sufficiently small $\lambda>0$. Prescribe an order also within query boxes, skipping sites already read. The event of stopping after exactly $n$ distinct sites, and the output on this event, are measurable functions of a list of $n$ fresh inputs. Indeed each next site is chosen from the previous observations, so its input has the original independent law. Integrate $F\one_{\{N_*=n\}}$ against $n$ copies of the complex measure above. The integral is entire in the indicated parameters since on this event $|F|\le C_F e^{\lambda n}$ and the series over counts converge absolutely and locally uniformly. Its modulus is at most
+\[
+                        C e^{(\lambda-c)n} M(z,w)^n
+\]
+by the uniform bound on $N_*$ at the real parameters of the absolute measures. Choose $\lambda<c/2$ and shrink the complex neighborhood. The sum converges locally uniformly and gives the desired expectation for the nearby real parameters. This proves the assertion for bounded functions by rescaling, and for susceptibility since the output size is at most $|H_t(0)|$.
+\end{proof}
+
+\section{Locality and fixation}
+
+Use the labels for horizon infinity. Designate the less frequent color, choosing either in a tie, and recode it as one. Its density is at most $\pinf-\epsilon$ for some $\epsilon>0$ under the hypothesis of Theorem~\ref{thm:spatial} for the upper bounds. \hypertarget{n:V}{}For each site $x$, let $V(x)$ be the union of the footprints of the one-labels ever visiting $x$. By Lemma~\ref{lem:contain} and \eqref{eq:reads},
+\[
+                   \PP_p(|V(x)|\ge m)\le C e^{-cm}.
+\]
+These conclusions apply at all sites simultaneously by countability. In particular every one-label is almost surely finite. Since the queried boxes are centered at the tested blocks of a connected exploration and overlap along each step, the queried set is connected. Thus its diameter is at most its cardinality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spatial}]
+First resample the input at zero. Applying Lemma~\ref{lem:local} with $D=\{0\}$ in both directions gives $R\subset V(0)\cup V'(0)$ where $V'$ uses the second process. Both processes have the same marginal law, giving the asserted bound for $R$.
+
+Next fix the exterior of $B_r(x)$ permanently to the color opposite the designated one. By attractiveness a discrepancy at $x$ must carry the designated color in the true process. Lemma~\ref{lem:local} forces a label visiting $x$ to have diameter at least $r$. Hence the probability of any discrepancy at $x$ is at most $C e^{-cr}$. To approximate the trajectories inside $B_{3n}$ use such local processes with radius $\lfloor n/3\rfloor$ around each site. For each $x$ outside $B_{4n}$ instead take radius $\lfloor(\|x\|_\infty-3n)/3\rfloor$. The two collections use disjoint input sets, since the inside collection stays within radius $3n+n/3$ and the outside collection starts beyond radius $3n+2n/3$. The sum of the disagreement probabilities, including the infinitely many exterior sites, is at most
+\[
+ C(6n+1)^2e^{-cn/3}+
+ C\sum_{k>4n}8k\,e^{-c(k-3n)/3}\le C'e^{-c'n}
+\]
+after adjusting constants for rounding and small $n$. Thus the two events admit independent approximations with exponentially small error, giving the first assertion.
+
+Finally, any flip at zero involves a label of the designated color, either before or after the flip. By the bound on $|V(0)|$, the probability that any such label has initial size at least $\kappa s$ is at most $C_\kappa e^{-c_\kappa s}$ for each fixed $\kappa>0$.
+
+For smaller sizes consider \emph{all deterministic} star-connected sets $A$ of size $m$ meeting $S_0$. For each such set run the autonomous binary process started from $\one_A$ using the original clocks. It stays in its bounding rectangle. It starts with at most $4m$ disagreeing bonds, and each flip removes at least two. Until absorption its rate of effective flips is at least one. Thus, by successively conditioning on the current state, the absorption time is stochastically bounded by a sum of $2m$ independent rate-one exponentials. The exponential moment at $1/2$ bounds the probability of a flip after $s$ by $4^m e^{-s/2}$.
+
+There are at most $4\cdot 8^{2(m-1)}$ candidate sets, by the spanning-tree walk argument. Whenever a particular $A$ is the actual initial label, its indicator trajectory is the autonomous process just described. Dropping the requirement that it is the actual label allows the use of the unconditional clock bound. The probability of a late flip arising from a small label is at most
+\[
+             4e^{-s/2}\sum_{1\le m<\kappa s} 256^m .
+\]
+Choose $\kappa\log 256<1/4$. This gives the exponential upper bound.
+
+For the lower bound we no longer need a subcritical color. Call the less frequent color one and let its density be $a$, with $b=1-a$. For each $n\ge1$ prescribe ones on $\{-2,-1\}\times\{0,1\}$ and on $[0,n-1]\times\{0\}$. Prescribe zeros on $[0,n]\times\{-1,1\}$, on $\{0,1\}\times\{-2,2\}$ and at $(n,0)$. All intervals here are integer intervals. The first square and all the prescribed zeros are permanent, since each site in either set has two supporting neighbors in that set. This includes $n=1$.
+
+The central row loses ones from right to left. Only its rightmost remaining one can flip, and after it flips the two vertical zeros keep it zero. The origin flips exactly once, after $n$ successive independent exponential waits of rate one. Indeed each newly exposed site uses its next ring after exposure, which is determined by clocks farther to its right. The patterns are disjoint as $n$ varies because of the prescribed zero at $(n,0)$. With $\alpha_p=ab^2$ and $M_s$ a Poisson variable of mean $s$, we obtain
+\[
+ \PP_p(\eta_s(0)\ne\eta_\infty(0))
+ \ge a^4 b^7\sum_{n\ge1}\alpha_p^n\PP(M_s<n)
+ =a^4 b^7\frac{\alpha_p}{1-\alpha_p}e^{-(1-\alpha_p)s}.
+\]
+The equality follows by summing the geometric series from $M_s+1$.
+\end{proof}
+
+\hypertarget{n:chi}{}Let $\chi_t(p)=\mathbb E_p|C_t(0)|$. The same exploration gives an estimate on its approach to the limiting susceptibility.
+
+\begin{corollary}\label{cor:deriv}
+For every compact interval $I\subset[0,\pinf)$ and integer $j\ge0$ there are constants $C,c>0$ such that
+\[
+    \sup_{p\in I}\left|\frac{d^j}{dp^j}
+                      \big(\chi_t(p)-\chi_\infty(p)\big)\right|
+                   \le C e^{-ct}\qquad(t\ge1).
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $p\in I$. Use the infinite-horizon exploration for both observables, with the scale fixed near $p$. Under a nearby real density, $C_t(0)\ne C_\infty(0)$ requires a site of $H_\infty(0)$ to flip after $t$. Indeed a finite path witnessing membership in one cluster and missing from the other contains such a site. On $N_*\le t$ this union lies in $B_{\lfloor t\rfloor}$, since the queried set is connected and contains zero. A union bound using Theorem~\ref{thm:spatial} and \eqref{eq:reads} gives
+\[
+              \PP(C_t(0)\ne C_\infty(0))\le C e^{-ct}
+\]
+uniformly over these densities, taking the neighborhood small enough to stay below $\pinf$.
+
+For $z$ close to $p$, the absolute measure comparison in Section~\ref{sec:history} bounds the complex difference of susceptibilities by
+\[
+ \mathbb E_{|z|/b(z)}\left[N_* b(z)^{N_*}
+                    \one_{\{C_t(0)\ne C_\infty(0)\}}\right].
+\]
+The first factor $N_*b(z)^{N_*}$ has bounded second moment on a sufficiently small disk by \eqref{eq:reads}. Cauchy--Schwarz gives exponential decay there. Cauchy's integral formula on a smaller disk and a finite subcover of $I$ give the assertion.
+\end{proof}
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item Is $\pinf=1/2$? Our argument uses a different source of independent block events on each side of this alternative. Neither source supplies a bound at the common endpoint.
+\item Does exponential spatial decoupling hold at density $1/2$ if that density is critical? Our exploration requires a small crossing probability for at least one color after increasing its density.
+\item Does the limit of $-s^{-1}\log\PP_p(0\text{ flips after }s)$ exist for $p\ne1/2$ in $(0,1)$? Counting every candidate label controls the exponential order but loses the rate.
+\item If $\pinf=1/2$, does the exponential fixation estimate still hold at $p=1/2$? A large label could stabilize locally very early. Our count of all flips in a finite label cannot exploit this possibility.
+\item How does the optimal volume decay rate depend on $\pc(t)-p$ near criticality? The use of a compactness argument and a qualitative rectangle comparison leaves the chosen block scale uncontrolled as the gap closes.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+This work is part of the research program using Math Brain~\cite{Brain} and the Brain framework~\cite{Framework}. The program received support from the European Research Council under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud provided computational resources to the program through its education credits program (credit 530550103).
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role there. The company is listed in the funding declaration above.
+
+\section*{Declaration of generative AI use}
+Under the author's direction, OpenAI Codex developed the arguments, drafted the manuscript and carried out separate technical readings using the shared research record. These checks do not constitute external peer review. The proofs use results of Amir and Baldasso, Alves and Baldasso, and K\"ohler-Schindler and Tassion, together with the label representation in \cite{S}.
+
+\section*{Data availability}
+The accompanying program \texttt{verify.py} checks the local flip configurations and the discrepancy rule by finite enumeration. The proofs do not rely on these checks. No external data set is needed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AlB}
+C.~Alves and R.~Baldasso, \emph{Sharp threshold for two-dimensional majority dynamics percolation}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{58} (2022), 1869--1886. \href{https://arxiv.org/abs/1912.06524}{arXiv:1912.06524}.
+\bibitem{AB}
+G.~Amir and R.~Baldasso, \emph{Percolation in majority dynamics}, Electron. J. Probab. \textbf{25} (2020), paper 13, 1--18. \href{https://arxiv.org/abs/1902.03349}{arXiv:1902.03349}.
+\bibitem{KST}
+L.~K\"ohler-Schindler and V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math. J. \textbf{172} (2023), 809--838. \href{https://arxiv.org/abs/2011.04618}{arXiv:2011.04618}.
+\bibitem{S}
+Y.~Shmalo, \emph{Equality of the finite-time and limiting percolation thresholds in square-lattice majority dynamics}, preprint, 28 December 2026. \href{https://doi.org/10.5281/zenodo.25708199}{doi:10.5281/zenodo.25708199}. \href{https://github.com/yspennstate/majority-dynamics-limiting-threshold/tree/07ac37c40651530192d35d54f5ad05dc2b884d0e}{Source and paper}.
+\bibitem{Brain}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+\bibitem{Framework}
+Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+
+\section*{Notation}
+\noindent Each symbol links to its definition or first use.
+\medskip
+
+\noindent\begin{tabular}{@{}p{.22\linewidth}p{.72\linewidth}@{}}
+\hyperlink{n:eta}{$\eta_t$} & Spin configuration at time $t$, including $t=\infty$.\\
+\hyperlink{n:C}{$C_t(x)$}, \hyperlink{n:H}{$H_t(x)$} & One cluster at $x$ and the union of those clusters up to time $t$.\\
+\hyperlink{n:R}{$R$} & Sites ever affected by resampling the input at zero.\\
+\hyperlink{n:pc}{$\pc(t),\,\pinf$} & Critical initial densities at time $t$ and in the limiting configuration.\\
+\hyperlink{n:B}{$B_r(x)$} & Closed square of sup radius $r$ about $x$.\\
+\hyperlink{n:L}{$L_r(p,t)$} & Upper process crossing probability at the horizon.\\
+\hyperlink{n:G}{$\G_\tau$} & Initial enhancement graph with horizon $\tau$.\\
+\hyperlink{n:T}{$\T_N$} & Square torus of side $N=120h$.\\
+\hyperlink{n:W}{$W$} & Horizontal open winding of displacement $(N,0)$.\\
+\hyperlink{n:u}{$u_r(t)$} & Probability of a star-zero arm across the square annulus of radii $r,2r$.\\
+\hyperlink{n:Q}{$Q_z,\,D_z$} & Block of side $r$ and its local enhanced path test.\\
+\hyperlink{n:K}{$K$}, \hyperlink{n:N}{$\mathcal I,N_*$} & Successful blocks at zero, queried sites and their number.\\
+\hyperlink{n:S}{$S_x$} & Four-site square anchored at $x$.\\
+\hyperlink{n:V}{$V(x)$} & Footprints of all labels of the designated color visiting $x$.\\
+\hyperlink{n:chi}{$\chi_t(p)$} & Mean volume of the one cluster at zero at time $t$.
+\end{tabular}
+
+\end{document}

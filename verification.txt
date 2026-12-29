@@ -1,0 +1,7 @@
+Flipping spin patches: 160
+Admissible local graph tests (including a superset of histories): 5120
+Separated outputs and comparable input pairs: 256 243
+Upper endpoint checks: 8
+Negative control caught a missing diagonal.
+Protected-row front checks: 2080
+Finite checks passed.
