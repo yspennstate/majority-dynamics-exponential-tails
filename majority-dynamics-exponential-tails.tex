@@ -91,6 +91,8 @@ For every $0<p<1$, including $p=1/2$, let $\alpha_p=p(1-p)\max(p,1-p)$. There is
 
 The time bound gives \cite[equation~(1.9)]{AB} for every biased density. Indeed the spin differs from its limiting value at some time at or after $s$ precisely when there is a later flip. The conjecture in \cite{AB} also includes $p=1/2$. Our proof covers this value only if $\pinf>1/2$.
 
+Before this, Camia, Newman and Sidoravicius~\cite{CNS} obtained stretched-exponential fixation bounds on the hexagonal lattice for initial densities away from $1/2$, and Amir and Baldasso \cite[Section~1]{AB} remark that the proof also applies to $\Z^2$. The estimate here is exponential and holds at every $p\ne1/2$.
+
 \section{A local crossing estimate}
 
 \hypertarget{n:L}{}Let $L_r(p,t)$ be the probability that there is a one path from $B_r$ to $\partial B_{4r}$ at time $t$ in the process on $B_{6r}$ with all exterior spins permanently one. Call this the upper process. We use integer scales $r\ge2$. The exterior sites have at least two neighbors outside, so the upper process is also the full dynamics from an initial state with constant exterior. Each effective flip reduces the finite number of disagreeing bonds by at least two. Thus the upper process absorbs in finite time almost surely.
@@ -112,7 +114,7 @@ On each bounded interval of finite times Proposition~\ref{prop:one} holds unifor
 \end{lemma}
 
 \begin{proof}
-Fix $t<\infty$ and $p<\pc(t)$. By \cite[Theorem~1.3]{AlB}, the probability of a one path from $B_r$ to $\partial B_{2r}$ at $t$ tends to zero, by a union bound over the starting sites. The estimate in that theorem decays faster than every inverse power. The corresponding event in the upper process is a local event containing the original event, and its probability also tends to zero by the preceding ring estimate. Choose $r$ so the latter probability, which bounds $L_r(p,t)$, is less than $\delta/2$. With $r$ fixed this probability is continuous in $(p,t)$, by conditioning on the finitely many initial spins and using the finite-state transition semigroup. Thus $L_r<\delta$ on a neighborhood of $(p,t)$. On a bounded closed interval of times the set of parameters with gap at least $\epsilon$ is compact by continuity of $\pc(t)$ at finite times~\cite{AB}. Take a finite subcover.
+Fix $t<\infty$ and $p<\pc(t)$. By \cite[Theorem~1.3]{AlB}, the probability of a one path from $B_r$ to $\partial B_{2r}$ at $t$ tends to zero, by a union bound over the starting sites. The estimate in that theorem decays faster than every inverse power. The corresponding event in the upper process is a local event containing the original event, and its probability also tends to zero by the preceding ring estimate. Choose $r$ so the latter probability, which bounds $L_r(p,t)$, is less than $\delta/2$. With $r$ fixed this probability is continuous in $(p,t)$, by conditioning on the finitely many initial spins and using the finite-state transition semigroup. Thus $L_r<\delta$ on a neighborhood of $(p,t)$. On a bounded closed interval of times the set of parameters with gap at least $\epsilon$ is compact by continuity of $\pc(t)$ at finite times~\cite[Theorem~1.3]{AB}. Take a finite subcover.
 \end{proof}
 
 \section{A local comparison at positive bias}
@@ -377,7 +379,7 @@ This work is part of the research program using Math Brain~\cite{Brain} and the 
 The author holds equity in Convex Nexus Capital and has a management role there. The company is listed in the funding declaration above.
 
 \section*{Declaration of generative AI use}
-Under the author's direction, OpenAI Codex developed the arguments, drafted the manuscript and carried out separate technical readings using the shared research record. These checks do not constitute external peer review. The proofs use results of Amir and Baldasso, Alves and Baldasso, and K\"ohler-Schindler and Tassion, together with the label representation in \cite{S}.
+Under the author's direction, OpenAI Codex developed the arguments, drafted the manuscript and carried out separate technical readings using the shared research record. These checks do not constitute external peer review. The proofs use results of Amir and Baldasso, Alves and Baldasso, and K\"ohler-Schindler and Tassion, together with the label representation in \cite{S}. Anthropic's Claude afterwards read the manuscript, added the comparison with \cite{CNS} and supplied the theorem number for the continuity of $\pc(t)$.
 
 \section*{Data availability}
 The accompanying program \texttt{verify.py} checks the local flip configurations and the discrepancy rule by finite enumeration. The proofs do not rely on these checks. No external data set is needed.
@@ -388,6 +390,8 @@ The accompanying program \texttt{verify.py} checks the local flip configurations
 C.~Alves and R.~Baldasso, \emph{Sharp threshold for two-dimensional majority dynamics percolation}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{58} (2022), 1869--1886. \href{https://arxiv.org/abs/1912.06524}{arXiv:1912.06524}.
 \bibitem{AB}
 G.~Amir and R.~Baldasso, \emph{Percolation in majority dynamics}, Electron. J. Probab. \textbf{25} (2020), paper 13, 1--18. \href{https://arxiv.org/abs/1902.03349}{arXiv:1902.03349}.
+\bibitem{CNS}
+F.~Camia, C.~M.~Newman and V.~Sidoravicius, \emph{Approach to fixation for zero-temperature stochastic Ising models on the hexagonal lattice}, in \emph{In and Out of Equilibrium}, Birkh\"auser, Boston, 2002, 163--183. \href{https://doi.org/10.1007/978-1-4612-0063-5_6}{doi:10.1007/978-1-4612-0063-5\_6}.
 \bibitem{KST}
 L.~K\"ohler-Schindler and V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math. J. \textbf{172} (2023), 809--838. \href{https://arxiv.org/abs/2011.04618}{arXiv:2011.04618}.
 \bibitem{S}
